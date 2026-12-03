@@ -1,0 +1,23 @@
+[
+    {
+        "id": "t1",
+        "alias": "Nómina",
+        "ultimos4": "4821",
+        "estado": "ACTIVA",
+        "saldo": 1250.5
+    },
+    {
+        "id": "t2",
+        "alias": "Viajes",
+        "ultimos4": "0937",
+        "estado": "BLOQUEADA",
+        "saldo": 0
+    },
+    {
+        "id": "t3",
+        "alias": "Despensa",
+        "ultimos4": "7712",
+        "estado": "ACTIVA",
+        "saldo": 342.1
+    }
+]
