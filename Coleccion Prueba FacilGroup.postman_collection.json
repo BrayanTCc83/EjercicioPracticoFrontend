@@ -1,0 +1,209 @@
+{
+  "info": {
+    "_postman_id": "86fd7945-e1bb-4f63-8d5c-ff88294de8a2",
+    "name": "Prueba FacilGroup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31846549"
+  },
+  "item": [
+    {
+      "name": "Cards",
+      "item": [
+        {
+          "name": "Get All Cards",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/cards",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cards By Alias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/cards/search?alias=Via",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "alias",
+                  "value": "Via"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cards By Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"alias\": \"Viaje\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/cards/search?estado=ACTIVA",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "ACTIVA"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cards By Alias And Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/cards/search?alias=Des&estado=ACTIVA",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "alias",
+                  "value": "Des"
+                },
+                {
+                  "key": "estado",
+                  "value": "ACTIVA"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Card By id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/cards/t1",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards",
+                "t1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Card Alias",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"alias\": \"Prueba Cambio\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/cards/t4/alias",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards",
+                "t4",
+                "alias"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Card",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"alias\": \"Prueba crear\",\r\n    \"ultimos4\": \"1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/cards",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "cards"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Is Alive",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{API_URL}}",
+          "host": [
+            "{{API_URL}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_URL",
+      "value": ""
+    }
+  ]
+}
