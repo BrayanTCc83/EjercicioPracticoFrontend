@@ -1,0 +1,84 @@
+dialog {
+    width: min(500px, calc(100% - 2rem));
+    max-height: min(85vh, 700px);
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 40px;
+
+    color: var(--text-color);
+    background: #fff;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    box-shadow: 0 15px 50px rgb(18 4 37 / 18%);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+dialog::backdrop {
+    background: rgb(18 4 37 / 55%);
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: modal-enter .2s ease-out;
+}
+
+@keyframes modal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+dialog > h2 {
+    padding: 1.5rem 1.5rem 1.25rem;
+
+    color: var(--second-color);
+    font-size: 1.35rem;
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+dialog .errors {
+    min-height: 180px;
+    padding: 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--muted-color);
+    font-size: .9rem;
+    text-align: center;
+}
+
+dialog .errors span {
+    overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 360px) {
+    dialog {
+        width: calc(100% - 1.5rem);
+        max-height: 90vh;
+        border-radius: 12px;
+    }
+
+    dialog > h2 {
+        padding: 1.15rem;
+        font-size: 1.2rem;
+    }
+}

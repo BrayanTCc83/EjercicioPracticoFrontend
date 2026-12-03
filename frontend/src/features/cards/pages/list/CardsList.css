@@ -1,0 +1,335 @@
+.cards-page {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: var(--text-color);
+    height: 100dvh;
+    padding: 40px;
+}
+
+.cards-page > header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.cards-page h1 {
+    color: var(--text-color);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -.04em;
+}
+
+.cards-search {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1fr)
+        minmax(180px, 1fr)
+        auto;
+    align-items: end;
+    gap: 1rem;
+
+    padding: 1.25rem;
+
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 2px 8px rgb(18 4 37 / 4%);
+}
+
+.cards-table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 2px 8px rgb(18 4 37 / 4%);
+}
+
+.cards-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cards-table thead {
+    background: #f0f4f7;
+}
+
+.cards-table th {
+    padding: 1rem 1.25rem;
+
+    color: var(--second-color);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+.cards-table td {
+    padding: 1.1rem 1.25rem;
+
+    color: var(--text-color);
+    font-size: .9rem;
+
+    border-top: 1px solid #edf0f4;
+    white-space: nowrap;
+}
+
+.cards-table tbody tr {
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.cards-table tbody tr:hover {
+    background: rgb(48 128 165 / 6%);
+}
+
+.table-card-row-status {
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.status-active,
+.status-blocked {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: .35rem .7rem;
+    border-radius: 20px;
+
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.status-active {
+    color: var(--success-color);
+    background: var(--success-background);
+}
+
+.status-blocked {
+    color: var(--danger-color);
+    background: var(--danger-background);
+}
+
+.table-card-row-amount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.table-card-row-number {
+    color: var(--muted-color);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+}
+
+.loader {
+    min-height: 200px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--muted-color);
+    font-size: .9rem;
+}
+
+@media (max-width: 720px) {
+    .cards-table-container {
+        overflow: visible;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    .cards-table,
+    .cards-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .cards-table thead {
+        display: none;
+    }
+
+    .cards-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: .85rem;
+    }
+
+    .cards-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+
+        padding: 1rem;
+
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+
+        box-shadow: 0 2px 8px rgb(18 4 37 / 4%);
+    }
+
+    .cards-table tbody tr:hover {
+        background: var(--surface-color);
+    }
+
+    .cards-table td {
+        display: flex;
+        flex-direction: column;
+        gap: .35rem;
+
+        min-width: 0;
+        padding: 0;
+
+        border: none;
+        white-space: normal;
+    }
+
+    .cards-table td::before {
+        color: var(--muted-color);
+        font-size: .65rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+    }
+
+    .cards-table td:nth-child(1)::before {
+        content: "ID";
+    }
+
+    .cards-table td:nth-child(2)::before {
+        content: "ALIAS";
+    }
+
+    .cards-table td:nth-child(3)::before {
+        content: "ESTADO";
+    }
+
+    .cards-table td:nth-child(4)::before {
+        content: "SALDO";
+    }
+
+    .cards-table td:nth-child(5) {
+        grid-column: 1 / -1;
+    }
+
+    .cards-table td:nth-child(5)::before {
+        content: "NÚMERO DE TARJETA";
+    }
+}
+
+@media (max-width: 360px) {
+    .cards-page {
+        gap: 1rem;
+    }
+
+    .cards-page h1 {
+        font-size: 1.5rem;
+    }
+
+    .cards-table tbody tr {
+        padding: .9rem;
+    }
+}
+
+.not-coincidences {
+    width: 100%;
+    min-height: 240px;
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    color: var(--text-color);
+    text-align: center;
+
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 2px 8px rgb(18 4 37 / 4%);
+}
+
+/* Icono */
+
+.not-coincidences::before {
+    content: "⌕";
+
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--main-color);
+    font-size: 2.5rem;
+
+    background: rgb(48 128 165 / 10%);
+    border-radius: 50%;
+}
+
+.not-coincidences span {
+    max-width: 350px;
+
+    color: var(--text-color);
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.not-coincidences button[type=reset] {
+    min-width: 125px;
+    min-height: 40px;
+    padding: 0 1.25rem;
+
+    color: var(--text-alternative-color);
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+
+    background: var(--main-color);
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.not-coincidences button[type=reset]:hover {
+    background: var(--second-color);
+}
+
+.not-coincidences button[type=reset]:active {
+    transform: scale(.97);
+}
+
+.not-coincidences button[type=reset]:focus-visible {
+    outline: 3px solid var(--main-color);
+    outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+    .not-coincidences {
+        min-height: 210px;
+        padding: 1.5rem 1rem;
+    }
+
+    .not-coincidences span {
+        font-size: .875rem;
+    }
+}
